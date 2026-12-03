@@ -12,12 +12,17 @@ The Airflow DAG runs these tasks in order:
 
 The DAG is manual-trigger only (`schedule=None`); it does not run on a timer.
 
+The merge step maps the yearly workbook sheets to one schema. The 2022–2023
+sheet has unreliable headers, so its column mapping is positional and marked
+unverified in the output. Validate that sheet's mapping against an authoritative
+codebook before relying on its records for analysis.
+
 ## Run locally with Docker Compose
 
 Docker Desktop is required. From the repository root:
 
 1. Copy `.env.example` to `.env`.
-2. Set a unique `AIRFLOW_ADMIN_PASSWORD` and the Databend `DATABEND_DSN` in `.env`. For Databend Cloud, use the warehouse parameter in the DSN, for example `databend://user:password@host:443/database?warehouse=compute_wh`. URL-encode special characters in credentials.
+2. Set `AIRFLOW_ADMIN_USERNAME`, a unique `AIRFLOW_ADMIN_PASSWORD`, and the Databend `DATABEND_DSN` in `.env`. For Databend Cloud, include the warehouse parameter in the DSN, for example `databend://user:password@host:443/database?warehouse=compute_wh`. URL-encode special characters in credentials.
 3. Start the Airflow services:
 
    ```powershell
