@@ -43,6 +43,17 @@ python Cleaning_Scripts\push_to_databend.py
 
 The Databend loader reads `DATABEND_DSN` from the environment and loads to `cholera_cases` by default. Override the destination with `--table`.
 
+## Run the dashboard
+
+The Streamlit dashboard reads `Cleaned_Dataset/cleaned_cholera_data.csv` directly:
+
+```powershell
+python -m pip install -r dashboard\requirements.txt
+python -m streamlit run dashboard\app.py
+```
+
+Use the sidebar to filter records by year, county, sex, and recorded outcome. The dashboard shows record counts, age distribution, and breakdowns by year, county, and outcome. These are counts from the line list, not population-adjusted rates.
+
 ## Tests
 
 ```powershell
